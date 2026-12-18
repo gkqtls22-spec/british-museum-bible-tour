@@ -26,6 +26,7 @@
       home: '처음으로',
       nextRoom: '다음 전시실',
       finished: '관람을 마쳤습니다 · 처음으로 →',
+      backToList: '← 유물 목록으로 돌아가기',
       markDone: '이 유물 관람 완료',
       done: '✓ 관람 완료',
       progressTitle: '관람 완료한 유물',
@@ -53,6 +54,7 @@
       home: 'Back to start',
       nextRoom: 'Next room',
       finished: 'Tour complete! Back to start →',
+      backToList: '← Back to artefact list',
       markDone: 'Mark as seen',
       done: '✓ Seen',
       progressTitle: 'Artefacts seen',
@@ -174,7 +176,8 @@
         return `<blockquote class="n-quote ${cc}">${rich(b.text)}${kids}</blockquote>`;
       case 'callout': {
         const icon = b.icon && !b.icon.startsWith('/') && !b.icon.startsWith('http') ? `<span class="n-callout__icon">${esc(b.icon)}</span>` : '';
-        return `<aside class="n-callout ${cc || 'bg-gray'}">${icon}<div>${
+        const reflectionClass = b.reflection_prompt ? ' n-callout--reflection' : '';
+        return `<aside class="n-callout ${cc || 'bg-gray'}${reflectionClass}">${icon}<div>${
           isBlank(b.text) ? '' : `<p class="n-p">${rich(b.text)}</p>`
         }${kids}</div></aside>`;
       }
@@ -322,12 +325,16 @@
       <article class="article">
         ${hero ? `<div class="art-hero"><img src="${esc(hero)}" alt="${esc(a.title)}" data-zoom></div>` : ''}
         <div class="wrap">
+          <a class="article__list-back" href="${href('room', room.id)}">${T.backToList}</a>
           <p class="eyebrow"><a href="${href('room', room.id)}">${esc(room.name)}</a> · ${i + 1} / ${room.artefacts.length}</p>
           <h1 class="article__title">${esc(a.title)}</h1>
           ${a.sub ? `<p class="en en--lg">${esc(a.sub)}</p>` : ''}
           <div class="chips">${impBadge(a.importance)}${locChips(a.loc)}</div>
           <div class="n-body">${renderBlocks(bodyBlocks(a.blocks, hero))}</div>
-          <button class="btn btn--check ${done ? 'is-done' : ''}" data-toggle="${a.id}">${done ? T.done : T.markDone}</button>
+          <div class="article__actions">
+            <a class="article__list-back article__list-back--bottom" href="${href('room', room.id)}">${T.backToList}</a>
+            <button class="btn btn--check ${done ? 'is-done' : ''}" data-toggle="${a.id}">${done ? T.done : T.markDone}</button>
+          </div>
           <nav class="pager">
             ${prev ? `<a href="${href('room', room.id, prev.id)}">← ${esc(prev.title)}</a>` : '<span></span>'}
             ${
