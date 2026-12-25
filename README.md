@@ -19,6 +19,26 @@ python3 -m http.server 8000
 
 GitHub Pages, Netlify 등 정적 호스팅에 폴더 그대로 올리면 배포됩니다.
 
+## 앱 (안드로이드 · 아이폰)
+
+| 파일 | 내용 |
+|---|---|
+| `android/대영박물관투어_안드로이드.apk` | 안드로이드 설치 파일. 사진까지 앱 안에 들어 있어 인터넷 없이도 볼 수 있음 |
+| `ios/대영박물관투어_아이폰.js` | 아이폰 Scriptable 앱용 스크립트. 글은 스크립트 안에, 사진은 GitHub Pages에서 불러옴(인터넷 필요) |
+| `ios/투어_아이콘.png` | 아이폰 홈 화면 아이콘 그림 |
+
+다시 만들기 (사이트 내용을 고친 뒤):
+
+```bash
+python tools/build_app_assets.py                         # 사이트 → android/assets (사진 1280px로 줄임)
+powershell -ExecutionPolicy Bypass -File android/build.ps1  # → android/대영박물관투어_안드로이드.apk
+python ios/build_ios.py                                  # → ios/대영박물관투어_아이폰.js
+```
+
+- 안드로이드 빌드 도구와 서명 키(`bm-tour.keystore`)는 `C:\Users\hanbe\AndroidBuild`에만 있음. 키를 바꾸면 기존 앱 위에 업데이트가 안 됨.
+- 고칠 때마다 `android/AndroidManifest.xml`의 `versionCode`를 1 올림.
+- 아이폰: 스크립트를 Scriptable 폴더(iCloud Drive 또는 나의 iPhone)에 넣고, 단축어 앱 'Run Script'(앱에서 실행 켜기)로 홈 화면 아이콘을 만듦.
+
 ## 구조
 
 - `index.html`, `styles.css`, `app.js` — 화면

@@ -1,3 +1,8 @@
 .notion-cache/
 __pycache__/
 .DS_Store
+# 앱 빌드 중간 파일 (android/assets 는 tools/build_app_assets.py 로 다시 만듦)
+android/build/
+android/assets/
+*.keystore
+*.idsig
